@@ -33,4 +33,21 @@ class CalculatorTest {
     void divideByZeroThrows() {
         assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
     }
+    
+    @Test
+void calculatesPersonalScore() {
+    assertEquals(20, App.calculateScore("5"));
+}
+
+@Test
+void missingScoreInputThrows() {
+    assertThrows(IllegalArgumentException.class,
+            () -> App.calculateScore(null));
+}
+
+@Test
+void nonNumericScoreInputThrows() {
+    assertThrows(NumberFormatException.class,
+            () -> App.calculateScore("abc"));
+}
 }
